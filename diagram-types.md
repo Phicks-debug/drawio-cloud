@@ -30,7 +30,7 @@ Use `deployment` by default. Read the alternatives below and switch only when th
 
 ## Composing archetypes
 
-A real architecture is usually NOT one pure type — it COMBINES them, and the engine composes freely because every archetype is just a nested `group`/`frame` subtree. Build the dominant type, then nest the others inside/around it (e.g. a full data platform = pipeline stages inside a Cloud frame + a hybrid on-prem block and Direct Connect channel beside it + a cross-cutting band). `new Diagram(type)` only sets edge-routing defaults (pick the dominant one) — it does not restrict the layout. Don't force a complex system into one archetype — compose, and reuse the themed creators (`stage`/`band`/`endpoint`/`onpremFrame`) across the pieces so the whole thing stays one coherent style.
+A real architecture is usually not one pure type. It combines them, and the engine composes freely because every archetype is just a nested `group`/`frame` subtree. Build the dominant type, then nest the others inside/around it (e.g. a full data platform = pipeline stages inside a Cloud frame + a hybrid on-prem block and Direct Connect channel beside it + a cross-cutting band). `new Diagram(type)` only sets edge-routing defaults (pick the dominant one); it does not restrict the layout. Don't force a complex system into one archetype. Compose, and reuse the themed creators (`stage`/`band`/`endpoint`/`onpremFrame`) across the pieces so the whole thing stays one coherent style.
 
 ## Per-type layout & routing
 
@@ -60,9 +60,9 @@ A real architecture is usually NOT one pure type — it COMBINES them, and the e
 
 ### Hybrid
 
-- Layout: two site blocks (on-prem, cloud) as separate frames — on-prem OUTSIDE the cloud Region container, never nested inside it.
+- Layout: two site blocks (on-prem, cloud) as separate frames, with on-prem outside the cloud Region container, never nested inside it.
 - Routing: connect through a single Direct Connect / VPN node (not just a labelled edge); mirror matching components on both sides; bidirectional links are dashed double-headed.
 
 ## Grid layout
 
-When a row of N items doesn't match the column count of a sibling row (e.g. 4 storage icons under 3 AZ columns), use `grid(id, gname, label, { cols }, children)` instead of hand-stacking — evenly-sized centered cells, no lop-sided whitespace.
+When a row of N items doesn't match the column count of a sibling row (e.g. 4 storage icons under 3 AZ columns), use `grid(id, gname, label, { cols }, children)` instead of hand-stacking. It gives evenly sized centered cells, no lop-sided whitespace.
