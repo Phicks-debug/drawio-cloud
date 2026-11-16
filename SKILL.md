@@ -1,6 +1,6 @@
 ---
 name: drawio-cloud
-description: Use when the user asks for a complete draw.io cloud architecture diagram using AWS, Azure, GCP, Databricks, or multiple clouds, including networking, event-driven systems, landing zones, multi-region or multi-AZ designs, and data platforms.
+description: "Build a draw.io architecture diagram of AWS, Azure, GCP, Databricks or multi-cloud systems."
 ---
 
 # Draw.io Cloud

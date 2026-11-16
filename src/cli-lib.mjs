@@ -114,14 +114,16 @@ export function pageIndexFor(version, page = 0) {
 }
 
 /**
- * Builds the draw.io desktop CLI argv array for PNG rendering.
+ * Builds the draw.io desktop CLI argv array for rendering. An `.svg` output path renders SVG, anything else PNG.
  * `page` is the raw `-p` value — run it through pageIndexFor() first.
  */
 // ponytail: scale 1 — the vision API downscales anything wider than ~1568px anyway,
 // so scale 2 only buys ~600 extra image tokens per self-check read. Deliverable PNGs pass --scale 2.
 export function buildRenderArgs({ file, out, scale = 1, page = 0 }) {
+  const format = out.toLowerCase().endsWith(".svg") ? "svg" : "png";
+
   return [
-    "-x", "-f", "png",
+    "-x", "-f", format,
     "-s", String(scale),
     "-p", String(page),
     "--no-sandbox",
